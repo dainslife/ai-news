@@ -17,3 +17,11 @@ defaults:
       path: ""
     values:
       lang: ko
+exclude:
+  - AGENTS.md
+  - CHANGELOG.md
+  - GLOSSARY.md
+  - docs
+  - opencode.json
+  - skills-lock.json
+  - README.md

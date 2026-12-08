@@ -12,7 +12,5 @@
 | 8 | Gemini 4 Carbon (High) | 60 | 8 | 0.133 |
 | 9 | GPT-6.2 Astra (High) | 60 | 16 | 0.267 |
 | 10 | Claude Opus 5.5 (Max, Default Fallback) | 59 | 8 | 0.136 |
-| 11 | Gemini 4 Carbon (Medium) | 58 | 8 | 0.138 |
-| 12 | Claude Opus 5.5 (Xhigh, Default Fallback) | 58 | 8 | 0.138 |
 
 가격은 OpenRouter와 교차검증 기준 ±20% 이내 일치.

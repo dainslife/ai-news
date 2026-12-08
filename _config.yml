@@ -6,6 +6,7 @@ description: >-
 url: "https://dainslife.github.io"
 baseurl: "/ai-news"
 lang: ko
+timezone: Asia/Seoul
 theme: minima
 permalink: /:year-:month-:day/
 plugins:

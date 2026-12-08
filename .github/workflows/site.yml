@@ -1,0 +1,29 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Jekyll build (strict)
+        run: bundle exec jekyll build --strict_front_matter --future
+
+      - name: Publishable-file leak check
+        run: |
+          test -f _site/index.html || { echo "index.html missing"; exit 1; }
+          for f in AGENTS.md CHANGELOG.md GLOSSARY.md opencode.json skills-lock.json Gemfile; do
+            if [ -e "_site/$f" ]; then echo "LEAK: $f is published"; exit 1; fi
+          done
+          if [ -d _site/docs ]; then echo "LEAK: docs/ is published"; exit 1; fi
+          echo "no leaks"

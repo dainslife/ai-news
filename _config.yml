@@ -27,3 +27,5 @@ exclude:
   - skills-lock.json
   - README.md
   - vendor
+  - Gemfile
+  - Gemfile.lock

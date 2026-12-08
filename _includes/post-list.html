@@ -1,0 +1,14 @@
+{% comment %}
+  Lists posts filtered by include.filter: "slop" (only slop posts) or
+  "not-slop" (only digest/bait posts). Used by index.md and slop.md.
+{% endcomment %}
+{% for post in site.posts %}
+{% assign show = false %}
+{% if include.filter == "slop" and post.category == "slop" %}{% assign show = true %}{% endif %}
+{% if include.filter == "not-slop" and post.category != "slop" %}{% assign show = true %}{% endif %}
+{% if show %}
+## [{{ post.title }}]({{ post.url | relative_url }})
+
+{{ post.excerpt }}
+{% endif %}
+{% endfor %}

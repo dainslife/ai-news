@@ -26,3 +26,4 @@ exclude:
   - opencode.json
   - skills-lock.json
   - README.md
+  - vendor

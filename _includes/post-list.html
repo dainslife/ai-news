@@ -1,6 +1,7 @@
 {% comment %}
   Front-page story list. include.filter: "slop" or "not-slop".
-  The first matching post renders as the featured lead; the rest as rows.
+  The first matching post renders as the featured lead (3:1 with a "오늘의 3줄"
+  rail derived from its section headings); the rest as rows with an item chip.
   Teaser strips the leading section heading (auto-excerpts start with it).
 {% endcomment %}
 {% assign shown = 0 %}
@@ -12,18 +13,43 @@
 {% assign parts = post.content | split: "</h2>" %}
 {% if parts.size > 1 %}{% assign teaser_src = parts[1] %}{% else %}{% assign teaser_src = post.content %}{% endif %}
 {% assign teaser = teaser_src | strip_html | strip | remove_first: "1. 모델 릴리즈" | remove_first: "2. 가격 변동" | remove_first: "3. 코딩 에이전트 생태계" | remove_first: "4. AI 성능 순위" | strip %}
+{% assign item_total = post.content | split: "<li>" | size | minus: 1 %}
+{% assign title_html = post.title %}
+{% assign tparts = post.title | split: " — " %}
+{% if tparts.size == 2 %}{% capture title_html %}{{ tparts[0] }} — <span class="nowrap">{{ tparts[1] }}</span>{% endcapture %}{% endif %}
 {% if shown == 0 %}
-<article class="lead">
-  <p class="kicker">최신 브리핑</p>
-  <h2 class="lead-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <p class="lead-deck">{{ teaser | truncatewords: 55 }}</p>
-  <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
-</article>
+{% assign c_model = 0 %}{% assign c_price = 0 %}{% assign c_agent = 0 %}
+{% assign s_model = post.content | split: "1. 모델 릴리즈</h2>" %}
+{% if s_model.size > 1 %}{% assign tail = s_model[1] | split: "<h2" | first %}{% assign c_model = tail | split: "<li>" | size | minus: 1 %}{% endif %}
+{% assign s_price = post.content | split: "2. 가격 변동</h2>" %}
+{% if s_price.size > 1 %}{% assign tail = s_price[1] | split: "<h2" | first %}{% assign c_price = tail | split: "<li>" | size | minus: 1 %}{% endif %}
+{% assign s_agent = post.content | split: "3. 코딩 에이전트 생태계</h2>" %}
+{% if s_agent.size > 1 %}{% assign tail = s_agent[1] | split: "<h2" | first %}{% assign c_agent = tail | split: "<li>" | size | minus: 1 %}{% endif %}
+<div class="lead-grid">
+  <article class="lead">
+    <p class="kicker">최신 브리핑</p>
+    <h2 class="lead-title"><a href="{{ post.url | relative_url }}">{{ title_html }}</a></h2>
+    <p class="lead-deck">{{ teaser | truncatewords: 55 }}</p>
+    <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}{% if item_total > 0 %} · {{ item_total }}건{% endif %}</p>
+  </article>
+  {% if c_model > 0 or c_price > 0 or c_agent > 0 %}
+  <aside class="brief" aria-label="오늘의 3줄">
+    <h3 class="brief-title">오늘의 3줄</h3>
+    <ul>
+      <li><span class="brief-c">{{ c_model }}</span><span class="brief-l">모델</span></li>
+      <li><span class="brief-c">{{ c_price }}</span><span class="brief-l">가격</span></li>
+      <li><span class="brief-c">{{ c_agent }}</span><span class="brief-l">에이전트</span></li>
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+<div class="divider" role="presentation">DIGEST</div>
 {% else %}
 <article class="story-row">
   <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
   <div>
-    <h2 class="story-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    {% if item_total > 0 %}<span class="chip">{{ item_total }}건</span>{% endif %}
+    <h2 class="story-title"><a href="{{ post.url | relative_url }}">{{ title_html }}</a></h2>
     <p class="story-deck">{{ teaser | truncatewords: 22 }}</p>
   </div>
 </article>

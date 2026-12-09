@@ -1,12 +1,59 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+(function () {
+  var k = 'ai-news-theme';
+  var t = null;
+  try { t = localStorage.getItem(k); } catch (e) {}
+  document.documentElement.dataset.theme = (t === 'light' || t === 'dark') ? t : 'dark';
+})();
+</script>
 
 <header class="site-header" role="banner">
-  <div class="site-head">
-    <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <div class="masthead">
+    <div class="masthead-meta">
+      <span class="issue-date" id="issue-date">AI 뉴스 다이제스트</span>
+      <span class="issue-note">매일 07:00 KST 발행</span>
+    </div>
+    <a class="wordmark" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav class="site-nav" aria-label="주요 페이지">
       <a href="{{ '/' | relative_url }}">다이제스트</a>
       <a href="{{ '/slop/' | relative_url }}">슬롭</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">밝게 보기</button>
     </nav>
   </div>
-  <p class="site-tagline">{{ site.description | escape }}</p>
 </header>
+<script>
+(function () {
+  var k = 'ai-news-theme';
+  var root = document.documentElement;
+
+  var d = document.getElementById('issue-date');
+  if (d) {
+    try {
+      d.textContent = new Date().toLocaleDateString('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'long',
+        day: 'numeric', weekday: 'long'
+      });
+    } catch (e) {}
+  }
+
+  function sync() {
+    var b = document.getElementById('theme-toggle');
+    if (!b) return;
+    var dark = root.dataset.theme !== 'light';
+    b.textContent = dark ? '밝게 보기' : '어둡게 보기';
+    b.setAttribute('aria-pressed', String(!dark));
+  }
+
+  var b = document.getElementById('theme-toggle');
+  if (b) {
+    b.addEventListener('click', function () {
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try { localStorage.setItem(k, next); } catch (e) {}
+      sync();
+    });
+    sync();
+  }
+})();
+</script>

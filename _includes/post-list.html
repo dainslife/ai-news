@@ -1,14 +1,30 @@
 {% comment %}
-  Lists posts filtered by include.filter: "slop" (only slop posts) or
-  "not-slop" (only digest/bait posts). Used by index.md and slop.md.
+  Front-page story list. include.filter: "slop" or "not-slop".
+  The first matching post renders as the featured lead; the rest as rows.
 {% endcomment %}
+{% assign shown = 0 %}
 {% for post in site.posts %}
 {% assign show = false %}
 {% if include.filter == "slop" and post.category == "slop" %}{% assign show = true %}{% endif %}
 {% if include.filter == "not-slop" and post.category != "slop" %}{% assign show = true %}{% endif %}
 {% if show %}
-## [{{ post.title }}]({{ post.url | relative_url }})
-
-{{ post.excerpt | strip_html | strip | truncatewords: 40 }}
+{% if shown == 0 %}
+<article class="lead">
+  <p class="kicker">최신 브리핑</p>
+  <h2 class="lead-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <p class="lead-deck">{{ post.excerpt | strip_html | strip | truncatewords: 55 }}</p>
+  <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
+</article>
+{% else %}
+<article class="story-row">
+  <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
+  <div>
+    <h2 class="story-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="story-deck">{{ post.excerpt | strip_html | strip | truncatewords: 22 }}</p>
+  </div>
+</article>
+{% endif %}
+{% assign shown = shown | plus: 1 %}
 {% endif %}
 {% endfor %}
+{% if shown == 0 %}<p class="story-deck">아직 발행된 글이 없습니다.</p>{% endif %}

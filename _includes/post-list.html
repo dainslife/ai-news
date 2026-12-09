@@ -9,6 +9,6 @@
 {% if show %}
 ## [{{ post.title }}]({{ post.url | relative_url }})
 
-{{ post.excerpt }}
+{{ post.excerpt | strip_html | strip | truncatewords: 40 }}
 {% endif %}
 {% endfor %}

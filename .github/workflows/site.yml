@@ -19,6 +19,19 @@ jobs:
       - name: Jekyll build (strict)
         run: bundle exec jekyll build --strict_front_matter --future
 
+      - name: Digest post format check
+        run: |
+          for f in _posts/*-ai-briefing.md; do
+            fd=$(basename "$f" | cut -c1-10)
+            fm=$(sed -n 's/^date: \([0-9-]\{10\}\).*/\1/p' "$f" | head -1)
+            [ "$fd" = "$fm" ] || { echo "DATE MISMATCH: $f (filename $fd vs frontmatter $fm)"; exit 1; }
+            case "$fd" in
+              2026-12-*) [ "$fd" \< "2026-12-10" ] && continue ;;
+            esac
+            grep -q "성능 순위" "$f" || { echo "MISSING RANKINGS SECTION: $f"; exit 1; }
+          done
+          echo "digest format ok"
+
       - name: Publishable-file leak check
         run: |
           test -f _site/index.html || { echo "index.html missing"; exit 1; }

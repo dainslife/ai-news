@@ -194,16 +194,27 @@ a, a:visited {
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* ---------- Tables (rankings) ---------- */
+/* Override minima's striped/bordered defaults: dark theme needs flat rules. */
 .post-content table {
   display: block;
   overflow-x: auto;
+  width: 100%;
+  border: 0;
   border-collapse: collapse;
+  box-shadow: none;
+  background: transparent;
   margin: 20px 0 8px;
   font-size: 14.5px;
   line-height: 1.5;
 }
+.post-content table tbody tr,
+.post-content table tbody tr:nth-child(odd),
+.post-content table tbody tr:nth-child(even) {
+  background: transparent;
+}
 .post-content th, .post-content td {
   padding: 9px 12px;
+  border: 0;
   border-bottom: 1px solid var(--rule);
   text-align: left;
   white-space: nowrap;

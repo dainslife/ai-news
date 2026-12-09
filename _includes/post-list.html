@@ -1,6 +1,7 @@
 {% comment %}
   Front-page story list. include.filter: "slop" or "not-slop".
   The first matching post renders as the featured lead; the rest as rows.
+  Teaser strips the leading section heading (auto-excerpts start with it).
 {% endcomment %}
 {% assign shown = 0 %}
 {% for post in site.posts %}
@@ -8,11 +9,14 @@
 {% if include.filter == "slop" and post.category == "slop" %}{% assign show = true %}{% endif %}
 {% if include.filter == "not-slop" and post.category != "slop" %}{% assign show = true %}{% endif %}
 {% if show %}
+{% assign parts = post.content | split: "</h2>" %}
+{% if parts.size > 1 %}{% assign teaser_src = parts | last %}{% else %}{% assign teaser_src = post.content %}{% endif %}
+{% assign teaser = teaser_src | strip_html | strip | remove_first: "1. 모델 릴리즈" | remove_first: "2. 가격 변동" | remove_first: "3. 코딩 에이전트 생태계" | remove_first: "4. AI 성능 순위" | strip %}
 {% if shown == 0 %}
 <article class="lead">
   <p class="kicker">최신 브리핑</p>
   <h2 class="lead-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <p class="lead-deck">{{ post.excerpt | strip_html | strip | truncatewords: 55 }}</p>
+  <p class="lead-deck">{{ teaser | truncatewords: 55 }}</p>
   <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
 </article>
 {% else %}
@@ -20,7 +24,7 @@
   <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
   <div>
     <h2 class="story-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p class="story-deck">{{ post.excerpt | strip_html | strip | truncatewords: 22 }}</p>
+    <p class="story-deck">{{ teaser | truncatewords: 22 }}</p>
   </div>
 </article>
 {% endif %}

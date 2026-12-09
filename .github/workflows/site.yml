@@ -40,3 +40,17 @@ jobs:
           done
           if [ -d _site/docs ]; then echo "LEAK: docs/ is published"; exit 1; fi
           echo "no leaks"
+
+      - name: Internal-reference leak check
+        run: |
+          if grep -RInE "_bin/|/Users/|\.config/opencode|opencode\.json" _site _data; then
+            echo "internal reference leaked into published files"; exit 1
+          fi
+          echo "hygiene ok"
+
+      - name: Rankings mirror in sync
+        run: |
+          test -f _data/rankings.yml || { echo "_data/rankings.yml missing"; exit 1; }
+          tail -n +3 _data/rankings.yml | sed 's/^  //' | diff -u _data/rankings.md - > /dev/null \
+            || { echo "rankings.md and rankings.yml are out of sync"; exit 1; }
+          echo "mirror ok"

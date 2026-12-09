@@ -112,7 +112,7 @@ body {
 }
 .lead { padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
 
-/* Lead 3:1 + "오늘의 3줄" rail */
+/* Lead + "오늘의 3줄" rail (≈1.7:1) */
 .lead-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 246px;
@@ -121,6 +121,7 @@ body {
   border-bottom: 1px solid var(--rule);
 }
 .lead-grid .lead { padding-bottom: 0; border-bottom: 0; }
+.lead-grid--solo { grid-template-columns: minmax(0, 1fr); }
 .brief { border-top: 2px solid var(--text); padding-top: 10px; }
 .brief-title {
   margin: 0 0 8px;
@@ -145,6 +146,7 @@ body {
 /* Section divider — label between hairlines */
 .divider {
   display: flex;
+  line-height: 1;
   align-items: center;
   gap: 14px;
   margin: 30px 0 4px;
@@ -258,6 +260,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 /* ---------- Tables (rankings) ---------- */
 /* Override minima's striped/bordered defaults: dark theme needs flat rules. */
 .post-content table {
+  color: var(--text);
   display: block;
   overflow-x: auto;
   width: 100%;
@@ -281,6 +284,12 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   text-align: left;
   white-space: nowrap;
 }
+.post-content table,
+.post-content thead,
+.post-content tbody,
+.post-content tr,
+.post-content th,
+.post-content td { background: transparent; }
 .post-content th { font-weight: 650; font-size: 13px; color: var(--muted); }
 .post-content td:nth-child(1),
 .post-content th:nth-child(1) { text-align: right; padding-right: 4px; }
@@ -316,6 +325,7 @@ pre code { background: none; padding: 0; }
 .rank-grid > * { min-width: 0; }
 .rank-table { overflow-x: auto; }
 .rank-table table {
+  color: var(--text);
   display: table;
   width: 100%;
   min-width: 460px;

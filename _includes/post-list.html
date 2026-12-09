@@ -1,14 +1,17 @@
 {% comment %}
   Front-page story list. include.filter: "slop" or "not-slop".
-  The first matching post renders as the featured lead (3:1 with a "오늘의 3줄"
-  rail derived from its section headings); the rest as rows with an item chip.
+  The first matching post renders as the featured lead; the rest as rows.
+  For the digest filter only, the lead gets a 3:1 grid with an "오늘의 3줄"
+  rail whose counts come from the post's section headings and <li> items.
   Teaser strips the leading section heading (auto-excerpts start with it).
 {% endcomment %}
 {% assign shown = 0 %}
 {% for post in site.posts %}
 {% assign show = false %}
-{% if include.filter == "slop" and post.category == "slop" %}{% assign show = true %}{% endif %}
-{% if include.filter == "not-slop" and post.category != "slop" %}{% assign show = true %}{% endif %}
+{% assign is_slop = false %}
+{% if post.categories contains "slop" %}{% assign is_slop = true %}{% endif %}
+{% if include.filter == "slop" and is_slop %}{% assign show = true %}{% endif %}
+{% unless is_slop %}{% if include.filter == "not-slop" %}{% assign show = true %}{% endif %}{% endunless %}
 {% if show %}
 {% assign parts = post.content | split: "</h2>" %}
 {% if parts.size > 1 %}{% assign teaser_src = parts[1] %}{% else %}{% assign teaser_src = post.content %}{% endif %}
@@ -16,23 +19,26 @@
 {% assign item_total = post.content | split: "<li>" | size | minus: 1 %}
 {% assign title_html = post.title %}
 {% assign tparts = post.title | split: " — " %}
-{% if tparts.size == 2 %}{% capture title_html %}{{ tparts[0] }} — <span class="nowrap">{{ tparts[1] }}</span>{% endcapture %}{% endif %}
+{% if tparts.size == 2 and tparts[1].size == 10 %}{% capture title_html %}{{ tparts[0] }} — <span class="nowrap">{{ tparts[1] }}</span>{% endcapture %}{% endif %}
 {% if shown == 0 %}
 {% assign c_model = 0 %}{% assign c_price = 0 %}{% assign c_agent = 0 %}
+{% if include.filter != "slop" %}
 {% assign s_model = post.content | split: "1. 모델 릴리즈</h2>" %}
 {% if s_model.size > 1 %}{% assign tail = s_model[1] | split: "<h2" | first %}{% assign c_model = tail | split: "<li>" | size | minus: 1 %}{% endif %}
 {% assign s_price = post.content | split: "2. 가격 변동</h2>" %}
 {% if s_price.size > 1 %}{% assign tail = s_price[1] | split: "<h2" | first %}{% assign c_price = tail | split: "<li>" | size | minus: 1 %}{% endif %}
 {% assign s_agent = post.content | split: "3. 코딩 에이전트 생태계</h2>" %}
 {% if s_agent.size > 1 %}{% assign tail = s_agent[1] | split: "<h2" | first %}{% assign c_agent = tail | split: "<li>" | size | minus: 1 %}{% endif %}
-<div class="lead-grid">
+{% endif %}
+{% if c_model > 0 or c_price > 0 or c_agent > 0 %}{% assign has_brief = true %}{% else %}{% assign has_brief = false %}{% endif %}
+<div class="lead-grid{% unless has_brief %} lead-grid--solo{% endunless %}">
   <article class="lead">
-    <p class="kicker">최신 브리핑</p>
+    <p class="kicker">{% if include.filter == "slop" %}SLOP{% else %}최신 브리핑{% endif %}</p>
     <h2 class="lead-title"><a href="{{ post.url | relative_url }}">{{ title_html }}</a></h2>
     <p class="lead-deck">{{ teaser | truncatewords: 55 }}</p>
-    <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}{% if item_total > 0 %} · {{ item_total }}건{% endif %}</p>
+    <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}{% if item_total > 0 and include.filter != "slop" %} · {{ item_total }}건{% endif %}</p>
   </article>
-  {% if c_model > 0 or c_price > 0 or c_agent > 0 %}
+  {% if has_brief %}
   <aside class="brief" aria-label="오늘의 3줄">
     <h3 class="brief-title">오늘의 3줄</h3>
     <ul>
@@ -43,12 +49,12 @@
   </aside>
   {% endif %}
 </div>
-<div class="divider" role="presentation">DIGEST</div>
 {% else %}
+{% if shown == 1 and include.filter != "slop" %}<h2 class="divider">DIGEST</h2>{% endif %}
 <article class="story-row">
   <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
   <div>
-    {% if item_total > 0 %}<span class="chip">{{ item_total }}건</span>{% endif %}
+    {% if item_total > 0 and include.filter != "slop" %}<span class="chip">{{ item_total }}건</span>{% endif %}
     <h2 class="story-title"><a href="{{ post.url | relative_url }}">{{ title_html }}</a></h2>
     <p class="story-deck">{{ teaser | truncatewords: 22 }}</p>
   </div>

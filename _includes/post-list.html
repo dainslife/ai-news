@@ -10,7 +10,7 @@
 {% if include.filter == "not-slop" and post.category != "slop" %}{% assign show = true %}{% endif %}
 {% if show %}
 {% assign parts = post.content | split: "</h2>" %}
-{% if parts.size > 1 %}{% assign teaser_src = parts | last %}{% else %}{% assign teaser_src = post.content %}{% endif %}
+{% if parts.size > 1 %}{% assign teaser_src = parts[1] %}{% else %}{% assign teaser_src = post.content %}{% endif %}
 {% assign teaser = teaser_src | strip_html | strip | remove_first: "1. 모델 릴리즈" | remove_first: "2. 가격 변동" | remove_first: "3. 코딩 에이전트 생태계" | remove_first: "4. AI 성능 순위" | strip %}
 {% if shown == 0 %}
 <article class="lead">

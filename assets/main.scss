@@ -154,6 +154,18 @@ pre code { background: none; padding: 0; }
 .site-footer a:hover { color: var(--ink); }
 
 /* ---------- Accessibility / motion ---------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  z-index: 10;
+}
+.skip-link:focus { left: 16px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 

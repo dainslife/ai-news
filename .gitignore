@@ -1,0 +1,18 @@
+# local design study — sealed reference, not published, not shared
+docs/design/
+
+# macOS
+.DS_Store
+
+# Jekyll build output
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# local env / secrets
+.env
+.env.*
+*.key
+vendor/
+.bundle/
+Gemfile.lock

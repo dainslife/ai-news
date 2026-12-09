@@ -1,18 +1,31 @@
-# local design study — sealed reference, not published, not shared
+# --- public surface: only what GitHub Pages needs is committed ---
+# Everything below stays on this machine. The repo is public; the pipeline,
+# the agent contract and the design study are not.
+
+# project operations
+AGENTS.md
+GLOSSARY.md
+CHANGELOG.md
+docs/
+_bin/
+opencode.json
+skills-lock.json
+.agents/
+.opencode/
+
+# sealed design study (analysis, wireframes, prototypes)
 docs/design/
 
-# macOS
+# --- local / build ---
 .DS_Store
-
-# Jekyll build output
 _site/
 .jekyll-cache/
 .jekyll-metadata
-
-# local env / secrets
-.env
-.env.*
-*.key
 vendor/
 .bundle/
 Gemfile.lock
+
+# --- secrets ---
+.env
+.env.*
+*.key

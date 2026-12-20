@@ -1,0 +1,6 @@
+# "만드는 것" 모듈 — 사람이 지시한 앱만. 허브(dainslife.github.io)의 curated.json 과 같은 내용을 손으로 맞춘다.
+- name: organize-gui
+  url: https://github.com/dainslife/organize-gui
+  blurb: "organize v3의 config.yaml을 시각적으로 편집·검증·실행하고 launchd 스케줄까지 맡는 네이티브 macOS GUI. tkinter로만 짜서 Electron이 없다."
+  note: tfeldmann/organize의 동반 GUI (비공식)
+  install: brew install dainslife/tap/organize-gui

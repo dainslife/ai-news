@@ -1,0 +1,13 @@
+{% comment %} "만드는 것" — 사이트 꼬리표가 아니라 뉴스 옆에 조용히 놓는 자리. 목록은 _data/make.yml 에서 온다 (사람이 지시한 것만). {% endcomment %}
+<aside class="make" aria-label="만드는 것">
+  <p class="make-k">지금 만드는 것</p>
+  {% for app in site.data.make %}
+  <div class="make-item">
+    <h3 class="make-name"><a href="{{ app.url }}">{{ app.name }}</a></h3>
+    <p class="make-blurb">{{ app.blurb }}</p>
+    {% if app.install %}<p class="make-cmd"><code>{{ app.install }}</code></p>{% endif %}
+    <p class="make-links"><a href="{{ app.url }}">저장소 ↗</a>{% if app.note %} · <span>{{ app.note }}</span>{% endif %}</p>
+  </div>
+  {% endfor %}
+  <p class="make-more"><a href="{{ site.url }}/#apps">만드는 것 전체 →</a></p>
+</aside>

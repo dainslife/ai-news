@@ -6,7 +6,7 @@ lang: ko
 permalink: /tags/
 ---
 
-{% comment %} 태그는 _bin/build-tags.mjs가 본문 키워드로 계산해 _data/tags.yml · tags/*.md 에 쓴다. 손으로 고치지 않는다. {% endcomment %}
+{% comment %} 태그는 scripts/build-tags.mjs가 본문 키워드로 계산해 _data/tags.yml · tags/*.md 에 쓴다. 손으로 고치지 않는다. {% endcomment %}
 <ul class="tag-index">
 {% for t in site.data.tags %}
 {% assign slug = t[0] %}

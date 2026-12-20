@@ -496,3 +496,5 @@ h1, h2.lead-title, h2.story-title, .post-title, .page-heading {
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
 @media (max-width: 600px) { .tag-index { columns: 1; } }
+
+.make-name .make-ver { font-family: var(--sans, sans-serif); font-size: 12px; font-weight: 400; color: var(--muted, #5e5b54); margin-left: 6px; font-variant-numeric: tabular-nums; }

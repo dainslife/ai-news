@@ -1,5 +1,5 @@
 # ai-news — site configuration
-# Daily AI news digest. jekyll-seo-tag and jekyll-sitemap are whitelisted on GitHub Pages.
+# AI 뉴스 다이제스트 — dainslife.github.io/ai-news (허브의 뉴스 절반)
 title: AI 뉴스 다이제스트
 description: >-
   매일 아침 자동 수집·요약되는 하루 AI 뉴스 — 모델 릴리즈 · 가격 변동 · 코딩 에이전트 생태계.
@@ -12,6 +12,9 @@ permalink: /:year-:month-:day/
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+feed:
+  path: feed.xml
+  posts_limit: 30
 defaults:
   -
     scope:
@@ -29,3 +32,4 @@ exclude:
   - vendor
   - Gemfile
   - Gemfile.lock
+  - _bin

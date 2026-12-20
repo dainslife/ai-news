@@ -5,11 +5,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Build tag data (deterministic, no LLM)
+        run: node _bin/build-tags.mjs
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -54,3 +60,16 @@ jobs:
           tail -n +3 _data/rankings.yml | sed 's/^  //' | diff -u _data/rankings.md - > /dev/null \
             || { echo "rankings.md and rankings.yml are out of sync"; exit 1; }
           echo "mirror ok"
+
+      - name: Commit generated tag data
+        if: github.actor != 'github-actions[bot]'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/post-tags.yml _data/tags.yml tags
+          if git diff --cached --quiet; then
+            echo "tags unchanged"
+          else
+            git commit -m "tags: refresh from digest bodies"
+            git push
+          fi

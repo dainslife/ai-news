@@ -5,7 +5,11 @@ lang: ko
 permalink: /
 ---
 
-{% include post-list.html filter="not-slop" %}
+{% include post-list.html filter="not-slop" limit=6 %}
+
+<p class="list-more"><a href="{{ '/archive/' | relative_url }}">아카이브 전체 →</a> <span aria-hidden="true">·</span> <a href="{{ '/tags/' | relative_url }}">태그로 보기 →</a></p>
+
+{% include make-module.html %}
 
 {% assign rank_html = site.data.rankings.table | markdownify %}
 {% assign rank_rows = rank_html | split: "<tr>" | size | minus: 2 %}

@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<header class="post-header">
+  <p class="kicker">태그</p>
+  <h1 class="post-title">#{{ page.tag_label | default: page.tag }}</h1>
+  <p class="post-meta">{{ page.tag_count | default: 0 }}건 · <a href="{{ '/tags/' | relative_url }}">모든 태그</a></p>
+</header>
+
+<ol class="tag-list">
+{% assign pts = site.data['post-tags'] %}
+{% for post in site.posts %}
+{% unless post.categories contains 'slop' %}
+{% assign tlist = pts[post.path] %}
+{% if tlist contains page.tag %}
+<li class="story-row">
+  <p class="story-date">{{ post.date | date: "%Y.%m.%d" }}</p>
+  <div>
+    <h2 class="story-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  </div>
+</li>
+{% endif %}
+{% endunless %}
+{% endfor %}
+</ol>
+
+{% include make-module.html %}

@@ -6,6 +6,7 @@
   Teaser strips the leading section heading (auto-excerpts start with it).
 {% endcomment %}
 {% assign shown = 0 %}
+{% assign max_posts = include.limit | default: 0 %}
 {% for post in site.posts %}
 {% assign show = false %}
 {% assign is_slop = false %}
@@ -61,6 +62,7 @@
 </article>
 {% endif %}
 {% assign shown = shown | plus: 1 %}
+{% if max_posts > 0 and shown >= max_posts %}{% break %}{% endif %}
 {% endif %}
 {% endfor %}
 {% if shown == 0 %}<p class="story-deck">아직 발행된 글이 없습니다.</p>{% endif %}
